@@ -1,0 +1,22 @@
+# ① activate your root venv (same one we created with setup.ps1)
+cd C:\Projects\ASL\ASL-LM
+. .\.venv\Scripts\Activate.ps1
+
+# ② run the robust extractor from the extractor repo
+cd .\asl-landmarks-starter
+
+# (optional) start clean
+if (Test-Path .\data\Sample2-landmarks) { Remove-Item -Recurse -Force .\data\Sample2-landmarks }
+
+python .\scripts\robust_extract.py `
+  --input_dir .\data\Sample2 `
+  --out_dir   .\data\Sample2-landmarks `
+  --fps 25 --model_complexity 2 --min_det 0.3 --min_track 0.3 --refine_face
+
+
+
+# still inside ...\asl-landmarks-starter
+python .\scripts\build_index_stratified.py `
+  --landmarks_dir .\data\Sample2-landmarks `
+  --out_csv       .\data\Sample2-index.csv `
+  --val_split 0.2 --test_split 0.2 --min_per_class 1

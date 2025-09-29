@@ -1,0 +1,25 @@
+# --- Core ---
+numpy>=1.26.0
+pandas>=2.1.0
+tqdm>=4.66.0
+scikit-learn>=1.3.0
+
+# --- Media / CV ---
+opencv-python>=4.9.0
+mediapipe==0.10.14
+
+# --- PyTorch (CPU version) ---
+torch>=2.2.0+cpu
+torchvision>=0.17.0+cpu
+torchaudio>=2.2.0+cpu
+# If you later add CUDA, reinstall these with the proper CUDA wheel.
+
+# --- Plotting / Debug ---
+matplotlib>=3.8.0
+
+# --- Export / Deployment ---
+onnx>=1.15.0
+onnxruntime>=1.17.0
+
+# --- Utilities ---
+packaging
